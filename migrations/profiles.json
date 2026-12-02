@@ -1,0 +1,141 @@
+{
+  "groups": {
+    "profiles": {
+      "profileSorting": ["profileSorting", "text"],
+      "excludePinnedPosts": ["excludePinnedPosts", "boolean"]
+    },
+    "profileDates": {
+      "oldestPostDateUnified": ["postedAfter", "text"],
+      "newestPostDate": ["postedBefore", "text"]
+    },
+    "likes": {
+      "leastDiggs": ["minLikes", "integer"]
+    },
+    "clockworksSearch": {
+      "searchQueries": ["keywords", "list"],
+      "videoSearchSorting": ["sortOrder", {"MOST_RELEVANT":"relevance","LATEST":"mostRecent","MOST_LIKED":"mostLikes"}],
+      "videoSearchDateFilter": ["datePosted", {"ALL_TIME":"allTime","PAST_24_HOURS":"today","PAST_WEEK":"thisWeek","PAST_MONTH":"thisMonth","LAST_3_MONTHS":"3months","LAST_6_MONTHS":"6months"}]
+    }
+  },
+  "profiles": {
+    "clockworks": {
+      "actor": "deepmine/tiktok-scraper",
+      "groups": ["profiles", "profileDates", "likes", "clockworksSearch"],
+      "rename": {"keywords": "searchQueries"},
+      "fields": {
+        "searchSection": [null, {"":null,"/video":null}],
+        "profiles": ["profiles", "list"],
+        "hashtags": ["hashtags", "list"],
+        "postURLs": ["startUrls", "videoUrls"],
+        "resultsPerPage": ["resultsPerInput", "integer"],
+        "profileScrapeSections": ["profileSections", "list"]
+      },
+      "sources": ["profiles", "hashtags", "startUrls", "searchQueries"],
+      "defaults": {"resultsPerInput": 20}
+    },
+    "clockworks-search": {
+      "actor": "deepmine/tiktok-search-api",
+      "groups": ["clockworksSearch"],
+      "fields": {
+        "searchSection": [null, {"":null,"/video":null}],
+        "videoSearchSorting": ["sortOrder", {"MOST_RELEVANT":"relevance","LATEST":"mostRecent"}],
+        "resultsPerPage": ["maxVideosPerKeyword", "integer"]
+      },
+      "sources": ["keywords"],
+      "defaults": {"maxVideosPerKeyword": 20}
+    },
+    "clockworks-profile": {
+      "actor": "deepmine/tiktok-profile-videos",
+      "groups": ["profiles", "profileDates", "likes"],
+      "fields": {
+        "profiles": ["profiles", "list"],
+        "profileScrapeSections": ["profileSections", "list"],
+        "resultsPerPage": ["maxVideosPerProfile", "integer"]
+      },
+      "sources": ["profiles"],
+      "defaults": {"maxVideosPerProfile": 20}
+    },
+    "clockworks-hashtag": {
+      "actor": "deepmine/tiktok-hashtag-videos",
+      "fields": {
+        "hashtags": ["hashtags", "list"],
+        "resultsPerPage": ["maxVideosPerHashtag", "integer"]
+      },
+      "sources": ["hashtags"],
+      "defaults": {"maxVideosPerHashtag": 20}
+    },
+    "clockworks-video": {
+      "actor": "deepmine/tiktok-video-details",
+      "fields": {"postURLs": ["videos", "videoUrls"]},
+      "sources": ["videos"],
+      "special": "clockworksVideo"
+    },
+    "clockworks-comments": {
+      "actor": "deepmine/tiktok-comments-scraper",
+      "groups": ["profiles", "profileDates"],
+      "fields": {
+        "postURLs": ["videos", "videoUrls"],
+        "profiles": ["profiles", "list"],
+        "resultsPerPage": ["videosPerProfile", "integer"],
+        "profileScrapeSections": ["profileSections", "list"]
+      },
+      "sources": ["profiles", "videos"],
+      "defaultForProfile": {"videosPerProfile": 5},
+      "special": "clockworksComments",
+      "defaults": {"maxCommentsPerVideo": 20}
+    },
+    "apidojo": {
+      "actor": "deepmine/tiktok-scraper",
+      "groups": ["profiles", "profileDates", "likes"],
+      "fields": {
+        "keywords": ["searchQueries", "list"],
+        "profiles": ["profiles", "list"],
+        "hashtags": ["hashtags", "list"],
+        "startUrls": ["startUrls", "mixedUrls"],
+        "postURLs": ["startUrls", "videoUrls"],
+        "resultsPerPage": ["resultsPerInput", "integer"],
+        "sortType": ["sortOrder", {"RELEVANCE":"relevance","MOST_LIKED":"mostLikes","DATE_POSTED":"mostRecent"}],
+        "dateRange": ["datePosted", {"DEFAULT":null,"ALL_TIME":"allTime","THIS_WEEK":"thisWeek","THIS_MONTH":"thisMonth","LAST_THREE_MONTHS":"3months","LAST_SIX_MONTHS":"6months"}]
+      },
+      "sources": ["searchQueries", "profiles", "hashtags", "startUrls"],
+      "defaults": {"resultsPerInput": 20}
+    },
+    "apidojo-search": {
+      "actor": "deepmine/tiktok-search-api",
+      "fields": {
+        "keywords": ["keywords", "list"],
+        "resultsPerPage": ["maxVideosPerKeyword", "integer"],
+        "maxItems": ["maxVideosTotal", "integer"],
+        "sortType": ["sortOrder", {"RELEVANCE":"relevance","DATE_POSTED":"mostRecent"}],
+        "dateRange": ["datePosted", {"DEFAULT":null,"ALL_TIME":"allTime","THIS_WEEK":"thisWeek","THIS_MONTH":"thisMonth","LAST_THREE_MONTHS":"3months","LAST_SIX_MONTHS":"6months"}]
+      },
+      "sources": ["keywords"],
+      "defaults": {"maxVideosPerKeyword": 20}
+    },
+    "apidojo-profile": {
+      "actor": "deepmine/tiktok-profile-videos",
+      "groups": ["profiles"],
+      "fields": {
+        "usernames": ["profiles", "list"],
+        "startUrls": ["profiles", "profileUrls"],
+        "maxPostsPerProfile": ["maxVideosPerProfile", "integer"]
+      },
+      "sources": ["profiles"],
+      "defaults": {"maxVideosPerProfile": 20}
+    },
+    "apidojo-comments": {
+      "actor": "deepmine/tiktok-comments-scraper",
+      "groups": ["profiles", "profileDates"],
+      "fields": {
+        "postURLs": ["videos", "videoUrls"],
+        "startUrls": ["videos", "videoUrls"],
+        "profiles": ["profiles", "list"],
+        "resultsPerPage": ["videosPerProfile", "integer"]
+      },
+      "sources": ["profiles", "videos"],
+      "defaultForProfile": {"videosPerProfile": 5},
+      "special": "apidojoComments",
+      "defaults": {"maxCommentsPerVideo": 20}
+    }
+  }
+}

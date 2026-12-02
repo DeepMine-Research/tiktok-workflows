@@ -1,0 +1,14 @@
+[
+  {
+    "videoId": "7655004069190192398",
+    "videoUrl": "https://www.tiktok.com/@example/video/7655004069190192398",
+    "authorUsername": "example",
+    "language": "en",
+    "captionSource": "Auto",
+    "transcript": "Set the timer. Add water slowly.",
+    "segments": [
+      {"start": 0.5, "end": 1.8, "text": "Set the timer."},
+      {"start": 2, "end": 4.25, "text": "Add water slowly."}
+    ]
+  }
+]

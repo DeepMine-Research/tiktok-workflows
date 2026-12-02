@@ -1,0 +1,305 @@
+{
+  "name": "TikTok Creator Tracker to Notion",
+  "nodes": [
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000000",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000001",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000002",
+      "name": "Read Creator Videos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/deepmine~tiktok-profile-videos/run-sync-get-dataset-items?timeout=90&maxTotalChargeUsd=0.10&format=json&clean=true&limit=100&fields=videoId,videoUrl,authorUsername,caption,plays,likes,comments,shares,postedAt",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"profiles\": [\n    \"nasa\",\n    \"natgeo\"\n  ],\n  \"maxVideosPerProfile\": 5,\n  \"profileSections\": [\n    \"videos\"\n  ],\n  \"profileSorting\": \"latest\",\n  \"excludePinnedPosts\": true\n}",
+        "options": {
+          "timeout": 110000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000003",
+      "name": "Pick Videos for Captions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = $input.first().json.body;\nif (!Array.isArray(rows)) throw new Error('Expected a TikTok Profile Videos dataset array.');\nconst videos = new Map();\nfor (const row of rows) {\n  if (!row || typeof row.videoUrl !== 'string') continue;\n  const link = row.videoUrl.match(/^https:\\/\\/(?:www\\.)?tiktok\\.com(\\/@[A-Za-z0-9_.]+\\/(?:video|photo)\\/([0-9]{10,20}))\\/?(?:[?#].*)?$/i);\n  if (!link || (row.videoId != null && String(row.videoId) !== link[2]) || videos.has(link[2])) continue;\n  videos.set(link[2], { ...row, videoId: link[2], videoUrl: 'https://www.tiktok.com' + link[1] });\n  if (videos.size >= 10) break;\n}\nreturn videos.size ? [{ json: { rows: [...videos.values()], videos: [...videos.values()].map(row => row.videoUrl) } }] : [];\n"
+      }
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000004",
+      "name": "Read TikTok Transcripts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/deepmine~tiktok-transcripts/run-sync-get-dataset-items?timeout=90&maxTotalChargeUsd=0.10&format=json&clean=true&limit=10&fields=videoId,videoUrl,language,captionSource,transcript",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { videos: $json.videos, includeSrt: false } }}",
+        "options": {
+          "timeout": 110000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000005",
+      "name": "Build Notion Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const dataSourceId = 'REPLACE_WITH_NOTION_DATA_SOURCE_ID';\nif (!/^(?:[0-9a-f]{32}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i.test(dataSourceId)) {\n  throw new Error('Set the Notion data source ID in Build Notion Rows.');\n}\nconst captions = $input.first().json.body;\nif (!Array.isArray(captions)) throw new Error('Expected a TikTok Transcripts dataset array.');\nconst byUrl = new Map(captions.filter(row => row && typeof row.transcript === 'string' && row.transcript.trim())\n  .map(row => [row.videoUrl, row]));\nconst byId = new Map(captions.filter(row => row && typeof row.videoId === 'string'\n  && typeof row.transcript === 'string' && row.transcript.trim()).map(row => [row.videoId, row]));\nconst chunks = (value) => {\n  const chars = Array.from(typeof value === 'string' ? value : '').slice(0, 15200);\n  const result = [];\n  for (let i = 0; i < chars.length; i += 950) {\n    result.push({ type: 'text', text: { content: chars.slice(i, i + 950).join('') } });\n  }\n  return result;\n};\nconst rich = (value) => ({ rich_text: chunks(value) });\nconst count = (value) => ({ number: Number.isFinite(value) ? value : null });\nreturn $('Pick Videos for Captions').first().json.rows.map(row => {\n  const caption = byId.get(row.videoId) ?? byUrl.get(row.videoUrl);\n  const properties = {\n    Name: { title: chunks(typeof row.caption === 'string' && row.caption.trim() ? row.caption.trim().slice(0, 250) : 'TikTok ' + row.videoId) },\n    'Video ID': rich(row.videoId),\n    'TikTok URL': { url: row.videoUrl },\n    Creator: rich(row.authorUsername),\n    Plays: count(row.plays),\n    Likes: count(row.likes),\n    Comments: count(row.comments),\n    Shares: count(row.shares),\n    'Posted At': rich(row.postedAt),\n    'Caption Status': rich(caption ? 'Returned' : 'Not returned this run'),\n  };\n  if (caption) {\n    properties.Transcript = rich(caption.transcript);\n    properties.Language = rich(caption.language);\n    properties['Caption Source'] = rich(caption.captionSource);\n  }\n  return { json: { dataSourceId, videoId: row.videoId, properties } };\n});\n"
+      }
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000006",
+      "name": "Find Existing Notion Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        120
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "options": {
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 400
+            }
+          }
+        },
+        "method": "POST",
+        "url": "=https://api.notion.com/v1/data_sources/{{ $json.dataSourceId }}/query",
+        "jsonBody": "={{ { page_size: 2, filter: { property: 'Video ID', rich_text: { equals: $json.videoId } } } }}"
+      }
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000007",
+      "name": "Prepare Notion Upsert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const response = $json;\nconst row = $('Build Notion Rows').item.json;\nif (!Array.isArray(response.results)) throw new Error('Expected Notion query results.');\nif (response.results.length > 1 || response.has_more) {\n  throw new Error('Remove duplicate Notion rows for TikTok video ' + row.videoId + ' before retrying.');\n}\nconst existing = response.results[0]?.id;\nif (existing && !/^[0-9a-f-]{32,36}$/i.test(existing)) throw new Error('Invalid Notion page ID.');\nreturn { json: {\n  method: existing ? 'PATCH' : 'POST',\n  pagePath: existing ? 'pages/' + existing : 'pages',\n  body: existing ? { properties: row.properties } : {\n    parent: { type: 'data_source_id', data_source_id: row.dataSourceId },\n    properties: row.properties,\n  },\n} };\n"
+      }
+    },
+    {
+      "id": "7ac28e21-ded8-43a1-b67b-000000000008",
+      "name": "Upsert Notion Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        120
+      ],
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "options": {
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 400
+            }
+          }
+        },
+        "method": "={{ $json.method }}",
+        "url": "=https://api.notion.com/v1/{{ $json.pagePath }}",
+        "jsonBody": "={{ $json.body }}"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Read Creator Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Creator Videos": {
+      "main": [
+        [
+          {
+            "node": "Pick Videos for Captions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Videos for Captions": {
+      "main": [
+        [
+          {
+            "node": "Read TikTok Transcripts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read TikTok Transcripts": {
+      "main": [
+        [
+          {
+            "node": "Build Notion Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Notion Rows": {
+      "main": [
+        [
+          {
+            "node": "Find Existing Notion Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Existing Notion Page": {
+      "main": [
+        [
+          {
+            "node": "Prepare Notion Upsert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Notion Upsert": {
+      "main": [
+        [
+          {
+            "node": "Upsert Notion Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Read Creator Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC"
+  },
+  "pinData": {},
+  "tags": []
+}

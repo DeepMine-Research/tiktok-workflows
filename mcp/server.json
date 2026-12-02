@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "deepmine-tiktok": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,get-dataset-items,deepmine/tiktok-search-api,deepmine/tiktok-scraper,deepmine/tiktok-profile-videos,deepmine/tiktok-hashtag-videos,deepmine/tiktok-comments-scraper,deepmine/tiktok-video-details,deepmine/tiktok-transcripts,deepmine/tiktok-subtitles,deepmine/tiktok-video-downloader"
+    }
+  }
+}

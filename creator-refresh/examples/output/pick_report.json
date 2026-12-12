@@ -1,0 +1,113 @@
+{
+  "kit": "tiktok-creator-refresh",
+  "step": "pick",
+  "source": "search_export.json",
+  "rowsRead": 21,
+  "validRows": 17,
+  "qualifyingRows": 13,
+  "duplicateQualifyingRows": 1,
+  "excludedRows": {
+    "above_criteria": 1,
+    "author_id_missing": 1,
+    "author_id_not_string": 1,
+    "below_criteria": 1,
+    "handle_url_mismatch": 1,
+    "out_of_window": 2,
+    "url_video_id_mismatch": 1
+  },
+  "qualifyingCreators": 6,
+  "blockedCreators": 1,
+  "blockedReasons": {
+    "renamed_or_inconsistent_handle": 1
+  },
+  "selectedCreators": 5,
+  "window": {
+    "postedAfter": "2026-09-03",
+    "postedBefore": "2026-12-03"
+  },
+  "notes": [],
+  "ranking": [
+    {
+      "rank": 1,
+      "handle": "kitdemo_pantry_pia",
+      "authorId": "6900000000000000001",
+      "qualifyingVideos": 3,
+      "totalComments": 938,
+      "maxPlays": 182000,
+      "followers": 48200,
+      "keywords": [
+        "budget meal prep",
+        "high protein snacks"
+      ]
+    },
+    {
+      "rank": 2,
+      "handle": "kitdemo_sheetpan_sam",
+      "authorId": "6900000000000000002",
+      "qualifyingVideos": 2,
+      "totalComments": 445,
+      "maxPlays": 120000,
+      "followers": 31500,
+      "keywords": [
+        "budget meal prep",
+        "high protein snacks"
+      ]
+    },
+    {
+      "rank": 3,
+      "handle": "kitdemo_tofu_theo",
+      "authorId": "6900000000000000003",
+      "qualifyingVideos": 2,
+      "totalComments": 321,
+      "maxPlays": 230000,
+      "followers": 72900,
+      "keywords": [
+        "high protein snacks"
+      ]
+    },
+    {
+      "rank": 4,
+      "handle": "kitdemo_snackbox_eli",
+      "authorId": "6900000000000000005",
+      "qualifyingVideos": 1,
+      "totalComments": 520,
+      "maxPlays": 410000,
+      "followers": 88000,
+      "keywords": [
+        "high protein snacks"
+      ]
+    },
+    {
+      "rank": 5,
+      "handle": "kitdemo_mealprep_mo",
+      "authorId": "6900000000000000004",
+      "qualifyingVideos": 1,
+      "totalComments": 190,
+      "maxPlays": 33000,
+      "followers": 15300,
+      "keywords": [
+        "budget meal prep",
+        "high protein snacks"
+      ]
+    },
+    {
+      "rank": 6,
+      "handle": "kitdemo_crockpot_cy",
+      "authorId": "6900000000000000006",
+      "qualifyingVideos": 1,
+      "totalComments": 44,
+      "maxPlays": 28000,
+      "followers": 22000,
+      "keywords": [
+        "budget meal prep"
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "authorId": "6900000000000000009",
+      "reason": "renamed_or_inconsistent_handle",
+      "handleCount": 2
+    }
+  ]
+}

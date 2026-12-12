@@ -1,0 +1,16 @@
+{
+  "profiles": [
+    "kitdemo_pantry_pia",
+    "kitdemo_sheetpan_sam",
+    "kitdemo_tofu_theo",
+    "kitdemo_snackbox_eli",
+    "kitdemo_mealprep_mo"
+  ],
+  "startUrls": [],
+  "resultsPerInput": 10,
+  "profileSections": [
+    "videos"
+  ],
+  "profileSorting": "latest",
+  "excludePinnedPosts": true
+}

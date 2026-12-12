@@ -1,0 +1,74 @@
+{
+  "kit": "tiktok-creator-refresh",
+  "version": 1,
+  "videosPerCreator": 10,
+  "selection": {
+    "window": {
+      "postedAfter": "2026-09-03",
+      "postedBefore": "2026-12-03"
+    },
+    "criteria": {
+      "min_followers": 10000,
+      "max_followers": 99999,
+      "min_comments": 20,
+      "min_plays": null
+    },
+    "rankedBy": [
+      "qualifyingVideos desc",
+      "totalComments desc",
+      "maxPlays desc",
+      "authorId asc"
+    ]
+  },
+  "creators": [
+    {
+      "creatorId": "6900000000000000001",
+      "handle": "kitdemo_pantry_pia",
+      "rank": 1,
+      "qualifyingVideos": 3,
+      "searchVideoIds": [
+        "7501000000000000901",
+        "7501000000000000902",
+        "7501000000000000903"
+      ]
+    },
+    {
+      "creatorId": "6900000000000000002",
+      "handle": "kitdemo_sheetpan_sam",
+      "rank": 2,
+      "qualifyingVideos": 2,
+      "searchVideoIds": [
+        "7502000000000000902",
+        "7502000000000000903"
+      ]
+    },
+    {
+      "creatorId": "6900000000000000003",
+      "handle": "kitdemo_tofu_theo",
+      "rank": 3,
+      "qualifyingVideos": 2,
+      "searchVideoIds": [
+        "7503000000000000901",
+        "7503000000000000902"
+      ]
+    },
+    {
+      "creatorId": "6900000000000000005",
+      "handle": "kitdemo_snackbox_eli",
+      "rank": 4,
+      "qualifyingVideos": 1,
+      "searchVideoIds": [
+        "7505000000000000901"
+      ]
+    },
+    {
+      "creatorId": "6900000000000000004",
+      "handle": "kitdemo_mealprep_mo",
+      "rank": 5,
+      "qualifyingVideos": 1,
+      "searchVideoIds": [
+        "7504000000000000901"
+      ]
+    }
+  ]
+}

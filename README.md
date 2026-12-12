@@ -5,6 +5,7 @@ Use DeepMine's TikTok Actors on Apify to collect public posts, track creators, a
 - [Run a keyword search in Python or Node.js](#run-a-keyword-search)
 - [Convert a Clockworks or Apidojo input](migrations/)
 - [Import trend alerts or creator tracking into n8n](#import-an-n8n-workflow)
+- [Find creators in a search and track their new videos](#track-creators-from-a-search)
 - [Connect an MCP client or use the Claude Code skill](#connect-an-mcp-client)
 - [Load transcripts into LangChain or LlamaIndex](#load-transcripts-for-rag)
 
@@ -85,6 +86,10 @@ Import [TikTok Creator Tracker](n8n/tiktok-creator-tracker-notion.json). It read
 | Text | `Video ID`, `Creator`, `Posted At`, `Caption Status`, `Transcript`, `Language`, `Caption Source` |
 
 The template queries by `Video ID` and updates the matching page or creates one. Run one execution at a time to avoid concurrent inserts. If the caption Actor returns no row for a post, the template writes `Not returned this run` and preserves any transcript already in Notion. Long transcripts are limited to 15,200 characters. Each Actor request has a $0.10 Apify charge cap, or $0.20 across both runs.
+
+## Track creators from a search
+
+Use [the creator refresh kit](creator-refresh/) to pick up to five creators from a TikTok Search API export and get a TikTok Scraper input for their newest videos. Run that input twice, then compare the two exports to see new videos and engagement changes. It works on exported files with Python 3.10 or newer and needs no extra packages.
 
 ## Connect an MCP client
 

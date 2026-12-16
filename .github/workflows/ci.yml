@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python3 -m unittest discover -s tests
+      - run: python3 -m unittest discover -s creator-refresh/tests
+      - run: node --test tests/workflows.test.mjs
+      - name: Example scripts compile
+        run: |
+          python3 -m py_compile examples/langchain_tiktok.py examples/llamaindex_tiktok.py examples/tiktok_search.py examples/transcript_documents.py
+          node --check examples/tiktok-search.mjs
+      - name: README quickstart and input presets
+        run: python3 .github/check_examples.py

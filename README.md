@@ -20,13 +20,65 @@ For comparison, `clockworks/tiktok-scraper` lists $3.70 on Free and $1.70 on Bus
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
-Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+## Copy-paste quickstart
+
+Each snippet runs [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) by its permanent Actor ID, `vWLDh80tLmggRWba3`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("vWLDh80tLmggRWba3").call(  # TikTok Scraper
+    run_input={
+        "hashtags": ["booktok"],
+        "resultsPerInput": 10,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('vWLDh80tLmggRWba3').call( // TikTok Scraper
+  {
+    hashtags: ['booktok'],
+    resultsPerInput: 10,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/deepmine~tiktok-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+curl -sS -X POST "https://api.apify.com/v2/acts/vWLDh80tLmggRWba3/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
   -d '{"hashtags":["booktok"],"resultsPerInput":10}'
 ```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 videos for one hashtag.
+- [`keyword-search-this-month.json`](examples/presets/keyword-search-this-month.json): 25 videos from the last 30 days for one search.
+- [`profile-with-subtitles.json`](examples/presets/profile-with-subtitles.json): the 10 latest videos of one creator with subtitles.
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/tiktok-scraper` works too (`deepmine~tiktok-scraper` in REST URLs).
 
 ## Choose an Actor
 

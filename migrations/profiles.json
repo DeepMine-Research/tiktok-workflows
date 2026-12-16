@@ -56,13 +56,13 @@
       "defaults": {"maxVideosPerProfile": 20}
     },
     "clockworks-hashtag": {
-      "actor": "deepmine/tiktok-hashtag-videos",
+      "actor": "deepmine/tiktok-scraper",
       "fields": {
         "hashtags": ["hashtags", "list"],
-        "resultsPerPage": ["maxVideosPerHashtag", "integer"]
+        "resultsPerPage": ["resultsPerInput", "integer"]
       },
       "sources": ["hashtags"],
-      "defaults": {"maxVideosPerHashtag": 20}
+      "defaults": {"resultsPerInput": 20}
     },
     "clockworks-video": {
       "actor": "deepmine/tiktok-video-details",

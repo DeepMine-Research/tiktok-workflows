@@ -108,7 +108,7 @@ class Migrations(unittest.TestCase):
 
     def test_rejects_out_of_schema_and_unrepresentable_inputs(self):
         cases = [
-            ("clockworks-hashtag", {"hashtags": ["a"], "resultsPerPage": 5001}, "schema"),
+            ("clockworks-hashtag", {"hashtags": ["a"], "resultsPerPage": 0}, "schema"),
             ("clockworks-search", {"searchQueries": ["a"], "videoSearchSorting": "MOST_LIKED"}, "no equivalent"),
             ("clockworks-search", {"searchQueries": ["a"], "searchSection": "/user"}, "User Search"),
             ("clockworks-profile", {"profiles": ["a"], "profileScrapeSections": ["liked"]}, "schema"),

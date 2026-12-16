@@ -56,10 +56,10 @@ From [Clockworks Hashtag Scraper](https://apify.com/clockworks/tiktok-hashtag-sc
 {"hashtags":["coffeetok"],"resultsPerPage":20}
 ```
 
-To [DeepMine Hashtag Videos](https://apify.com/deepmine/tiktok-hashtag-videos/input-schema), profile `clockworks-hashtag`:
+To [DeepMine TikTok Scraper](https://apify.com/deepmine/tiktok-scraper/input-schema), profile `clockworks-hashtag`:
 
 ```json
-{"hashtags":["coffeetok"],"maxVideosPerHashtag":20}
+{"hashtags":["coffeetok"],"resultsPerInput":20}
 ```
 
 ## Video lookup: Video Details
@@ -107,10 +107,9 @@ USD per 1,000 base results on December 2, 2026. Follow the Store links for curre
 | [Clockworks Profile Scraper](https://apify.com/clockworks/tiktok-profile-scraper/pricing) | Video | $3.00 | $2.00 | $1.50 | $1.00 | None listed |
 | [DeepMine Profile Videos](https://apify.com/deepmine/tiktok-profile-videos/pricing) | Video | $0.22 | $0.19 | $0.16 | $0.14 | None listed |
 | [Clockworks Hashtag Scraper](https://apify.com/clockworks/tiktok-hashtag-scraper/pricing) | Video | $3.00 | $2.00 | $1.50 | $1.00 | None listed |
-| [DeepMine Hashtag Videos](https://apify.com/deepmine/tiktok-hashtag-videos/pricing) | Video | $0.35 | $0.29 | $0.25 | $0.22 | None listed |
 | [Clockworks Video Scraper](https://apify.com/clockworks/tiktok-video-scraper/pricing) | Video | $3.00 | $2.00 | $1.50 | $1.00 | None listed |
 | [DeepMine Video Details](https://apify.com/deepmine/tiktok-video-details/pricing) | Video, including related | $0.22 | $0.19 | $0.16 | $0.14 | None listed |
 | [Clockworks Comments Scraper](https://apify.com/clockworks/tiktok-comments-scraper/pricing) | Comment row | $1.25 | $1.00 | $0.75 | $0.50 | None listed |
 | [DeepMine Comments Scraper](https://apify.com/deepmine/tiktok-comments-scraper/pricing) | Comment or reply | $0.15 | $0.15 | $0.12 | $0.10 | None listed |
 
-The Clockworks flagship lists a $0.50 minimum **charge cap** and a separate $0.001 start fee. At Bronze, several optional features, including downloads and country selection, list a $0.001 per-event charge; speech transcription lists $0.041 per started minute. DeepMine's [TikTok Transcripts](https://apify.com/deepmine/tiktok-transcripts/pricing) reads native captions at $0.49 per 1,000 delivered results at Bronze. It does not provide speech transcription. [TikTok Video Downloader](https://apify.com/deepmine/tiktok-video-downloader/pricing) charges $1.29 per 1,000 results at Bronze and $0.00130 per stored file when storage is used. Compare like services and verify which events your workflow triggers.
+The Clockworks flagship lists a $0.50 minimum **charge cap** and a separate $0.001 start fee. At Bronze, several optional features, including downloads and country selection, list a $0.001 per-event charge; speech transcription lists $0.041 per started minute. DeepMine's [TikTok Subtitles](https://apify.com/deepmine/tiktok-subtitles/pricing) reads native captions at $0.49 per 1,000 delivered results at Bronze. It does not provide speech transcription. [TikTok Video Downloader](https://apify.com/deepmine/tiktok-video-downloader/pricing) charges $1.29 per 1,000 results at Bronze and $0.00130 per stored file when storage is used. Compare like services and verify which events your workflow triggers.

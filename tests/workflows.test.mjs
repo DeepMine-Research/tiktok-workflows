@@ -47,7 +47,7 @@ test('converter does not hide unsupported filters, broaden strict replies, or tr
   assert.throws(() => convertInput('apidojo-search', { keywords: ['coffee'], dateRange: 'YESTERDAY' }, { strict: true }), /no equivalent/);
   assert.throws(() => convertInput('clockworks-search', { searchQueries: ['coffee'], videoSearchSorting: 'MOST_LIKED' }, { strict: true }), /no equivalent/);
   assert.throws(() => convertInput('apidojo', { startUrls: [{ url: 'https://www.tiktok.com.attacker.example/@nasa' }] }), /HTTPS TikTok/);
-  assert.throws(() => convertInput('clockworks-hashtag', { hashtags: ['coffeetok'], resultsPerPage: 5001 }), /input schema/);
+  assert.throws(() => convertInput('clockworks-hashtag', { hashtags: ['coffeetok'], resultsPerPage: 0 }), /input schema/);
   const draft = convertInput('apidojo-comments', { postURLs: [videoUrl], includeReplies: true, maxCommentsPerPost: 5, maxRepliesPerComment: 2 });
   assert.deepEqual(draft.input, { videos: [videoUrl], includeReplies: true, maxCommentsPerVideo: 5, maxRepliesPerComment: 2 });
   assert.match(draft.warnings[0], /counts replies/);

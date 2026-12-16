@@ -14,7 +14,7 @@ Use `-` instead of a file to read standard input. Both converters write just the
 | `clockworks` | `clockworks/tiktok-scraper` or `clockworks/free-tiktok-scraper` | `deepmine/tiktok-scraper` |
 | `clockworks-search` | `clockworks/tiktok-scraper`, keyword videos only | `deepmine/tiktok-search-api` |
 | `clockworks-profile` | `clockworks/tiktok-profile-scraper` | `deepmine/tiktok-profile-videos` |
-| `clockworks-hashtag` | `clockworks/tiktok-hashtag-scraper` | `deepmine/tiktok-hashtag-videos` |
+| `clockworks-hashtag` | `clockworks/tiktok-hashtag-scraper` | `deepmine/tiktok-scraper` |
 | `clockworks-video` | `clockworks/tiktok-video-scraper` | `deepmine/tiktok-video-details` |
 | `clockworks-comments` | `clockworks/tiktok-comments-scraper` | `deepmine/tiktok-comments-scraper` |
 | `apidojo` | `apidojo/tiktok-scraper` | `deepmine/tiktok-scraper` |

@@ -17,14 +17,6 @@
       "proxyConfiguration": {"type":"object"}
     }
   },
-  "deepmine/tiktok-hashtag-videos": {
-    "required": ["hashtags"],
-    "properties": {
-      "hashtags": {"type":"array"},
-      "maxVideosPerHashtag": {"type":"integer","minimum":1,"maximum":5000},
-      "proxyConfiguration": {"type":"object"}
-    }
-  },
   "deepmine/tiktok-profile-videos": {
     "required": ["profiles"],
     "properties": {
@@ -88,7 +80,7 @@
       "maxVideosTotal": {"type":"integer","minimum":1}
     }
   },
-  "deepmine/tiktok-transcripts": {
+  "deepmine/tiktok-subtitles": {
     "required": ["videos"],
     "properties": {
       "videos": {"type":"array"},

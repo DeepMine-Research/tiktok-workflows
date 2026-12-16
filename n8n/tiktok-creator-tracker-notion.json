@@ -85,7 +85,7 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/actors/deepmine~tiktok-transcripts/run-sync-get-dataset-items?timeout=90&maxTotalChargeUsd=0.10&format=json&clean=true&limit=10&fields=videoId,videoUrl,language,captionSource,transcript",
+        "url": "https://api.apify.com/v2/actors/deepmine~tiktok-subtitles/run-sync-get-dataset-items?timeout=90&maxTotalChargeUsd=0.10&format=json&clean=true&limit=10&fields=videoId,videoUrl,language,captionSource,transcript",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBearerAuth",
         "sendBody": true,

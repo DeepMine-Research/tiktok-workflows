@@ -9,6 +9,25 @@ Use DeepMine's TikTok Actors on Apify to collect public posts, track creators, a
 - [Connect an MCP client or use the Claude Code skill](#connect-an-mcp-client)
 - [Load transcripts into LangChain or LlamaIndex](#load-transcripts-for-rag)
 
+**All-in prices, checked December 15, 2026** (USD per 1,000 results, no start fees):
+
+| Actor | Use it for | Free | Business |
+| --- | --- | ---: | ---: |
+| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | Profiles, hashtags, links and searches with transcripts | $0.25 | $0.19 |
+| [TikTok Search API](https://apify.com/deepmine/tiktok-search-api) | Keyword and hashtag search at volume | $0.24 | $0.17 |
+
+For comparison, `clockworks/tiktok-scraper` lists $3.70 on Free and $1.70 on Business per 1,000 results, plus a start fee and paid add-ons.
+
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~tiktok-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"hashtags":["booktok"],"resultsPerInput":10}'
+```
+
 ## Choose an Actor
 
 Start with Search API for keywords or hashtags. Use TikTok Scraper when a single input mixes source types, such as a profile, a search phrase, and a post URL.
@@ -16,13 +35,11 @@ Start with Search API for keywords or hashtags. Use TikTok Scraper when a single
 | Actor | Use it for | Starter input fields |
 | --- | --- | --- |
 | [TikTok Search API](https://apify.com/deepmine/tiktok-search-api/input-schema) | Search posts by keyword or hashtag | `keywords`, `hashtags`, `maxVideosPerKeyword`, `maxVideosTotal` |
-| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper/input-schema) | Collect posts from mixed sources | `startUrls`, `profiles`, `hashtags`, `searchQueries`, `resultsPerInput` |
+| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper/input-schema) | Collect posts from mixed sources or hashtag feeds | `startUrls`, `profiles`, `hashtags`, `searchQueries`, `resultsPerInput` |
 | [TikTok Profile Videos](https://apify.com/deepmine/tiktok-profile-videos/input-schema) | List posts from known creators | `profiles`, `maxVideosPerProfile`, `profileSorting` |
-| [TikTok Hashtag Videos](https://apify.com/deepmine/tiktok-hashtag-videos/input-schema) | List posts from hashtag feeds | `hashtags`, `maxVideosPerHashtag` |
 | [TikTok Comments Scraper](https://apify.com/deepmine/tiktok-comments-scraper/input-schema) | Read comments and optional replies | `videos`, `maxCommentsPerVideo`, `includeReplies`, `maxRepliesPerComment` |
 | [TikTok Video Details](https://apify.com/deepmine/tiktok-video-details/input-schema) | Look up known posts and optional related videos | `videos`, `relatedVideos` |
-| [TikTok Transcripts](https://apify.com/deepmine/tiktok-transcripts/input-schema) | Get native captions as text and timed segments | `videos`, `language`, `includeSrt` |
-| [TikTok Subtitles](https://apify.com/deepmine/tiktok-subtitles/input-schema) | Get captions with optional SRT | `videos`, `language`, `includeSrt` |
+| [TikTok Subtitles](https://apify.com/deepmine/tiktok-subtitles/input-schema) | Get native captions as text and timed segments, with optional SRT | `videos`, `language`, `includeSrt` |
 | [TikTok Video Downloader](https://apify.com/deepmine/tiktok-video-downloader/input-schema) | Get media links or store video files | `videos`, `profiles`, `quality`, `storeFiles` |
 | [TikTok Sound Videos](https://apify.com/deepmine/tiktok-sound-videos/input-schema) | Find posts using a sound | `sounds`, `maxVideosPerSound` |
 | [TikTok User Search](https://apify.com/deepmine/tiktok-user-search/input-schema) | Find profiles by keyword | `keywords`, `maxUsersPerKeyword` |
@@ -32,7 +49,7 @@ Start with Search API for keywords or hashtags. Use TikTok Scraper when a single
 | [TikTok Video Search](https://apify.com/deepmine/tiktok-video-search/input-schema) | Search posts with optional related keywords | `keywords`, `maxVideosPerKeyword`, `relatedKeywords` |
 | [TikTok Email Scraper](https://apify.com/deepmine/tiktok-email-scraper/input-schema) | Find publicly listed creator contact details | `keywords`, `profiles`, `maxCreators` |
 
-Search API returns TikTok post permalinks in `url`. Profile Videos and Transcripts return them in `videoUrl`. Preserve IDs as strings. Media file URLs can expire. Transcript and subtitle results depend on caption tracks TikTok makes available; the Actors do not transcribe speech from the audio.
+Search API returns TikTok post permalinks in `url`. Profile Videos and Subtitles return them in `videoUrl`. Preserve IDs as strings. Media file URLs can expire. Transcript and subtitle results depend on caption tracks TikTok makes available; the Actors do not transcribe speech from the audio.
 
 ## Run a keyword search
 
@@ -101,7 +118,7 @@ Try: “Find up to 10 TikTok posts about coffee brewing. Cite the original post 
 
 ## Load transcripts for RAG
 
-Export the default dataset of [TikTok Transcripts](https://apify.com/deepmine/tiktok-transcripts) as JSON. For a local preview without an Actor run, use [the sample dataset](examples/transcript-sample.json). Use Python 3.10+ in a virtual environment and install the package for your framework.
+Export the default dataset of [TikTok Subtitles](https://apify.com/deepmine/tiktok-subtitles) as JSON. For a local preview without an Actor run, use [the sample dataset](examples/transcript-sample.json). Use Python 3.10+ in a virtual environment and install the package for your framework.
 
 ```bash
 python -m pip install 'langchain-core>=1,<2'

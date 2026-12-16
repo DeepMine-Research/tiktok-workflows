@@ -31,7 +31,6 @@ Start with Search API for keywords or hashtags. Use TikTok Scraper when a single
 | [TikTok Reposts Scraper](https://apify.com/deepmine/tiktok-reposts-scraper/input-schema) | Read a creator's reposts | `profiles`, `maxRepostsPerProfile` |
 | [TikTok Video Search](https://apify.com/deepmine/tiktok-video-search/input-schema) | Search posts with optional related keywords | `keywords`, `maxVideosPerKeyword`, `relatedKeywords` |
 | [TikTok Email Scraper](https://apify.com/deepmine/tiktok-email-scraper/input-schema) | Find publicly listed creator contact details | `keywords`, `profiles`, `maxCreators` |
-| [TikTok API](https://apify.com/deepmine/tiktok-api) | Find posts with the alternate search listing | See its [input form](https://apify.com/deepmine/tiktok-api/input-schema). |
 
 Search API returns TikTok post permalinks in `url`. Profile Videos and Transcripts return them in `videoUrl`. Preserve IDs as strings. Media file URLs can expire. Transcript and subtitle results depend on caption tracks TikTok makes available; the Actors do not transcribe speech from the audio.
 

@@ -72,14 +72,14 @@ Move row customizations to your code or to an n8n mapping step. For example, Api
 
 ## Compare published prices
 
-USD per 1,000 base results on December 2, 2026. None of these listings showed a start fee. Follow the Store links for current rates.
+USD per 1,000 base results on December 21, 2026. None of these listings showed a start fee. Follow the Store links for current rates.
 
 | Actor | Billable result | Free | Bronze | Silver | Gold |
 | --- | --- | ---: | ---: | ---: | ---: |
 | [Apidojo TikTok Scraper](https://apify.com/apidojo/tiktok-scraper/pricing) | Dataset item | $0.300 | $0.297 | $0.294 | $0.291 |
-| [DeepMine TikTok Scraper](https://apify.com/deepmine/tiktok-scraper/pricing) | Result | $0.25 | $0.25 | $0.22 | $0.19 |
-| [DeepMine Search API](https://apify.com/deepmine/tiktok-search-api/pricing) | Keyword video | $0.24 | $0.24 | $0.21 | $0.17 |
+| [DeepMine TikTok Scraper](https://apify.com/deepmine/tiktok-scraper/pricing) | Result | $0.17 | $0.17 | $0.16 | $0.15 |
+| [DeepMine Search API](https://apify.com/deepmine/tiktok-search-api/pricing) | Keyword video | $0.15 | $0.15 | $0.14 | $0.12 |
 | [Apidojo Profile Scraper](https://apify.com/apidojo/tiktok-profile-scraper/pricing) | Dataset item | $0.300 | $0.297 | $0.294 | $0.291 |
-| [DeepMine Profile Videos](https://apify.com/deepmine/tiktok-profile-videos/pricing) | Video | $0.22 | $0.19 | $0.16 | $0.14 |
+| [DeepMine Profile Videos](https://apify.com/deepmine/tiktok-profile-videos/pricing) | Video | $0.099 | $0.099 | $0.089 | $0.089 |
 | [Apidojo Comments Scraper](https://apify.com/apidojo/tiktok-comments-scraper/pricing) | Dataset item | $0.300 | $0.297 | $0.291 | $0.279 |
 | [DeepMine Comments Scraper](https://apify.com/deepmine/tiktok-comments-scraper/pricing) | Comment or reply | $0.15 | $0.15 | $0.12 | $0.10 |

@@ -13,8 +13,8 @@ Use DeepMine's TikTok Actors on Apify to collect public posts, track creators, a
 
 | Actor | Use it for | Free | Business |
 | --- | --- | ---: | ---: |
-| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | Profiles, hashtags, links and searches with transcripts | $0.25 | $0.19 |
-| [TikTok Search API](https://apify.com/deepmine/tiktok-search-api) | Keyword and hashtag search at volume | $0.24 | $0.17 |
+| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | Profiles, hashtags, links and searches with transcripts | $0.17 | $0.15 |
+| [TikTok Search API](https://apify.com/deepmine/tiktok-search-api) | Keyword and hashtag search at volume | $0.15 | $0.12 |
 
 For comparison, `clockworks/tiktok-scraper` lists $3.70 on Free and $1.70 on Business per 1,000 results, plus a start fee and paid add-ons.
 

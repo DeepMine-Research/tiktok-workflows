@@ -96,19 +96,19 @@ To [DeepMine Comments Scraper](https://apify.com/deepmine/tiktok-comments-scrape
 
 ## Compare published prices
 
-USD per 1,000 base results on December 2, 2026. Follow the Store links for current pricing and add-ons.
+USD per 1,000 base results on December 21, 2026. Follow the Store links for current pricing and add-ons.
 
 | Actor | Billable result | Free | Bronze | Silver | Gold | Start |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [Clockworks TikTok Scraper](https://apify.com/clockworks/tiktok-scraper/pricing) | Post | $3.70 | $3.00 | $2.30 | $1.70 | $0.001 |
 | [Clockworks Free TikTok Scraper](https://apify.com/clockworks/free-tiktok-scraper/pricing) | Post | $3.00 | $2.00 | $1.50 | $1.00 | None listed |
-| [DeepMine TikTok Scraper](https://apify.com/deepmine/tiktok-scraper/pricing) | Result | $0.25 | $0.25 | $0.22 | $0.19 | None listed |
-| [DeepMine TikTok Search API](https://apify.com/deepmine/tiktok-search-api/pricing) | Keyword video | $0.24 | $0.24 | $0.21 | $0.17 | None listed |
+| [DeepMine TikTok Scraper](https://apify.com/deepmine/tiktok-scraper/pricing) | Result | $0.17 | $0.17 | $0.16 | $0.15 | None listed |
+| [DeepMine TikTok Search API](https://apify.com/deepmine/tiktok-search-api/pricing) | Keyword video | $0.15 | $0.15 | $0.14 | $0.12 | None listed |
 | [Clockworks Profile Scraper](https://apify.com/clockworks/tiktok-profile-scraper/pricing) | Video | $3.00 | $2.00 | $1.50 | $1.00 | None listed |
-| [DeepMine Profile Videos](https://apify.com/deepmine/tiktok-profile-videos/pricing) | Video | $0.22 | $0.19 | $0.16 | $0.14 | None listed |
+| [DeepMine Profile Videos](https://apify.com/deepmine/tiktok-profile-videos/pricing) | Video | $0.099 | $0.099 | $0.089 | $0.089 | None listed |
 | [Clockworks Hashtag Scraper](https://apify.com/clockworks/tiktok-hashtag-scraper/pricing) | Video | $3.00 | $2.00 | $1.50 | $1.00 | None listed |
 | [Clockworks Video Scraper](https://apify.com/clockworks/tiktok-video-scraper/pricing) | Video | $3.00 | $2.00 | $1.50 | $1.00 | None listed |
-| [DeepMine Video Details](https://apify.com/deepmine/tiktok-video-details/pricing) | Video, including related | $0.22 | $0.19 | $0.16 | $0.14 | None listed |
+| [DeepMine Video Details](https://apify.com/deepmine/tiktok-video-details/pricing) | Video, including related | $0.19 | $0.19 | $0.16 | $0.14 | None listed |
 | [Clockworks Comments Scraper](https://apify.com/clockworks/tiktok-comments-scraper/pricing) | Comment row | $1.25 | $1.00 | $0.75 | $0.50 | None listed |
 | [DeepMine Comments Scraper](https://apify.com/deepmine/tiktok-comments-scraper/pricing) | Comment or reply | $0.15 | $0.15 | $0.12 | $0.10 | None listed |
 

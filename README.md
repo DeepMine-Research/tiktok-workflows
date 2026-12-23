@@ -1,5 +1,40 @@
 # TikTok Workflows
 
+## Switch from Clockworks in 10 seconds
+
+**From $0.15/1K TikTok videos, all-in, $0 start, no login. 11x cheaper than the most used TikTok scraper on Apify.** Across the five jobs below the gap is 5x to 14x. For the first row, change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("clockworks/tiktok-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/tiktok-scraper").call(run_input=run_input)
+```
+
+| Job | You use today | Preternix Actor | Starter | Business | Cheaper |
+| --- | --- | --- | ---: | ---: | ---: |
+| Videos from any source | `clockworks/tiktok-scraper` | [`deepmine/tiktok-scraper`](https://apify.com/deepmine/tiktok-scraper) | $3.00 to **$0.17** | $1.70 to **$0.15** | **11x** |
+| Keyword and hashtag search | `clockworks/tiktok-scraper` | [`deepmine/tiktok-search-api`](https://apify.com/deepmine/tiktok-search-api) | $3.00 to **$0.15** | $1.70 to **$0.12** | **14x** |
+| Videos of known creators | `clockworks/tiktok-profile-scraper` | [`deepmine/tiktok-profile-videos`](https://apify.com/deepmine/tiktok-profile-videos) | $2.00 to **$0.099** | $1.00 to **$0.089** | **11x** |
+| Comments | `clockworks/tiktok-comments-scraper` | [`deepmine/tiktok-comments-scraper`](https://apify.com/deepmine/tiktok-comments-scraper) | $1.00 to **$0.15** | $0.50 to **$0.10** | **5x** |
+| Known videos | `clockworks/tiktok-video-scraper` | [`deepmine/tiktok-video-details`](https://apify.com/deepmine/tiktok-video-details) | $2.00 to **$0.19** | $1.00 to **$0.14** | **7x** |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out.
+
+**Input mapping, first row:** `hashtags`, `profiles`, `searchQueries`, `postURLs` and `resultsPerPage` are read as they are. Date and popularity filters, sorting and the captions TikTok already has are in the price. Not offered: speech-to-text and AI summaries.
+
+What you pay on each plan, with a $0 start fee:
+
+| Preternix price per 1,000 | Free | Starter | Scale | Business |
+| --- | ---: | ---: | ---: | ---: |
+| `deepmine/tiktok-scraper` (TikTok videos) | $0.17 | $0.17 | $0.16 | $0.15 |
+| `deepmine/tiktok-search-api` (TikTok videos) | $0.15 | $0.15 | $0.14 | $0.12 |
+| `deepmine/tiktok-profile-videos` (TikTok videos) | $0.099 | $0.099 | $0.089 | $0.089 |
+| `deepmine/tiktok-comments-scraper` (TikTok comments and replies) | $0.15 | $0.15 | $0.12 | $0.10 |
+| `deepmine/tiktok-video-details` (TikTok videos) | $0.19 | $0.19 | $0.16 | $0.14 |
+
+You need an Apify account and token to run the Actors. The other rows can use different field names, so check the [input guides](migrations/README.md) before you switch them.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/tiktok.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/tiktok.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/tiktok.json) files for this job, the [switch guide](https://preternix.com/switch/tiktok/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
 Use DeepMine's TikTok Actors on Apify to collect public posts, track creators, and turn existing captions into cited documents.
 
 - [Run a keyword search in Python or Node.js](#run-a-keyword-search)
@@ -8,15 +43,6 @@ Use DeepMine's TikTok Actors on Apify to collect public posts, track creators, a
 - [Find creators in a search and track their new videos](#track-creators-from-a-search)
 - [Connect an MCP client or use the Claude Code skill](#connect-an-mcp-client)
 - [Load transcripts into LangChain or LlamaIndex](#load-transcripts-for-rag)
-
-**All-in prices, checked December 15, 2026** (USD per 1,000 results, no start fees):
-
-| Actor | Use it for | Free | Business |
-| --- | --- | ---: | ---: |
-| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | Profiles, hashtags, links and searches with transcripts | $0.17 | $0.15 |
-| [TikTok Search API](https://apify.com/deepmine/tiktok-search-api) | Keyword and hashtag search at volume | $0.15 | $0.12 |
-
-For comparison, `clockworks/tiktok-scraper` lists $3.70 on Free and $1.70 on Business per 1,000 results, plus a start fee and paid add-ons.
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 

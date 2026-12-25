@@ -64,7 +64,7 @@ Compare your results with `examples/output`. The sample covers a renamed creator
 
 ## Cost and limits
 
-- List prices checked December 21, 2026, per 1,000 results: TikTok Search API $0.15 on Free and $0.15 on Starter. TikTok Scraper $0.17 on Free and $0.17 on Starter. Check each Actor page for current prices before you run.
+- List prices checked December 24, 2026, per 1,000 results: TikTok Search API $0.15 on Free and $0.15 on Starter. TikTok Scraper $0.17 on Free and $0.17 on Starter. Check each Actor page for current prices before you run.
 - A 200-video search is about $0.03 on Starter. Five profiles with 10 videos each is 50 videos, about $0.01 per refresh. Neither Actor bills Apify platform usage on top. The Free plan has a monthly credit limit.
 - Set a maximum cost per run in Apify before you schedule anything. A start link left in the input adds up to 10 more videos per link to every run.
 - TikTok ends most searches after about 200 videos. A strict keyword can return fewer matching creators than five.

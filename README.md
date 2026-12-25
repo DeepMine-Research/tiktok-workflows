@@ -17,7 +17,7 @@
 | Comments | `clockworks/tiktok-comments-scraper` | [`deepmine/tiktok-comments-scraper`](https://apify.com/deepmine/tiktok-comments-scraper) | $1.00 to **$0.15** | $0.50 to **$0.10** | **5x** |
 | Known videos | `clockworks/tiktok-video-scraper` | [`deepmine/tiktok-video-details`](https://apify.com/deepmine/tiktok-video-details) | $2.00 to **$0.19** | $1.00 to **$0.14** | **7x** |
 
-USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out.
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out.
 
 **Input mapping, first row:** `hashtags`, `profiles`, `searchQueries`, `postURLs` and `resultsPerPage` are read as they are. Date and popularity filters, sorting and the captions TikTok already has are in the price. Not offered: speech-to-text and AI summaries.
 
@@ -45,6 +45,33 @@ Use DeepMine's TikTok Actors on Apify to collect public posts, track creators, a
 - [Load transcripts into LangChain or LlamaIndex](#load-transcripts-for-rag)
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+### Switch from Lergassy, Harshmaur, API Dojo or Maximedupre in 10 seconds
+
+Change the Actor ID the same way. The last column says what happens to a saved input.
+
+<!-- price-sync: ignore -->
+| Job | You use today | Change to | Starter | Business | Cheaper | Your input |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| Hashtag videos | `clockworks/tiktok-hashtag-scraper` | [`deepmine/tiktok-scraper`](https://apify.com/deepmine/tiktok-scraper) | $2.00 to **$0.17** | $1.00 to **$0.15** | **6x** | `hashtags` and `resultsPerPage` are read as they are |
+| Accounts by keyword | `clockworks/tiktok-user-search-scraper` | [`deepmine/tiktok-user-search`](https://apify.com/deepmine/tiktok-user-search) | $5.00 to **$0.15** | $2.50 to **$0.10** | **25x** | `searchQueries` and `maxProfilesPerQuery` are read as they are |
+| Followers and following | `clockworks/tiktok-followers-scraper` | [`deepmine/tiktok-followers-scraper`](https://apify.com/deepmine/tiktok-followers-scraper) | $1.00 to **$0.12** | $1.00 to **$0.09** | **8x** | `profiles`, `maxFollowersPerProfile` and `maxFollowingPerProfile` are read as they are |
+| Videos by sound | `clockworks/tiktok-sound-scraper` | [`deepmine/tiktok-sound-videos`](https://apify.com/deepmine/tiktok-sound-videos) | $4.00 to **$0.12** | $2.00 to **$0.09** | **22x** | Paste music links or sound IDs into `sounds` |
+| TikTok Shop products with 7 and 28 day sales | `lergassy/tiktok-shop-top-products-scraper` | [`deepmine/tiktok-shop-scraper`](https://apify.com/deepmine/tiktok-shop-scraper) | $3.00 to **$0.69** | $3.00 to **$0.49** | **4x** | `keywords`, `country`, `maxResultsPerSource`, `minPrice` and `maxPrice` are read as they are |
+| TikTok Shop best sellers of a niche | `lergassy/tiktok-shop-top-products-scraper` | [`deepmine/tiktok-shop-winning-products`](https://apify.com/deepmine/tiktok-shop-winning-products) | $3.00 to **$0.99** | $3.00 to **$0.69** | **3x** | `keywords` keeps its name. `maxResults` counts for the whole list |
+| TikTok Shop products by keyword or link | `lergassy/tiktok-shop-scraper` | [`deepmine/tiktok-shop-search-pro`](https://apify.com/deepmine/tiktok-shop-search-pro) | $3.60 to **$0.39** | $2.80 to **$0.27** | **9x** | Use our field names: `queries`, `productUrls` and `maxResultsPerQuery`. `country` becomes `region`, every market but GB |
+| TikTok videos | `harshmaur/tiktok-scraper` | [`deepmine/tiktok-scraper`](https://apify.com/deepmine/tiktok-scraper) | $0.34 to **$0.17** | $0.315 to **$0.15** | **2x** | `profiles`, `hashtags`, `searchQueries`, `postURLs` and `resultsPerPage` are read as they are |
+| TikTok profile videos | `harshmaur/tiktok-scraper` | [`deepmine/tiktok-profile-videos`](https://apify.com/deepmine/tiktok-profile-videos) | $0.34 to **$0.099** | $0.315 to **$0.089** | **3x** | `profiles` and `resultsPerPage` are read as they are |
+| TikTok followers and following | `harshmaur/tiktok-scraper` | [`deepmine/tiktok-followers-scraper`](https://apify.com/deepmine/tiktok-followers-scraper) | $0.194 to **$0.12** | $0.18 to **$0.09** | **1.6x** | `profiles`, `maxFollowersPerProfile` and `maxFollowingPerProfile` are read as they are |
+| TikTok Shop products | `harshmaur/tiktok-shop-scraper` | [`deepmine/tiktok-shop-scraper`](https://apify.com/deepmine/tiktok-shop-scraper) | $1.94 to **$0.69** | $1.80 to **$0.49** | **2.8x** | `searchQueries`, `startUrls`, `market` and `maxProductsPerSource` are read as they are |
+| TikTok videos | `apidojo/tiktok-scraper` | [`deepmine/tiktok-scraper`](https://apify.com/deepmine/tiktok-scraper) | $0.297 to **$0.17** | $0.291 to **$0.15** | **1.7x** | `keywords`, `startUrls`, `sortType` and `maxItems` are read as they are |
+| TikTok keyword search | `apidojo/tiktok-scraper` | [`deepmine/tiktok-search-api`](https://apify.com/deepmine/tiktok-search-api) | $0.297 to **$0.15** | $0.291 to **$0.12** | **1.9x** | `keywords`, `sortType`, `dateRange` and `maxItems` are read as they are |
+| TikTok profile videos | `apidojo/tiktok-profile-scraper` | [`deepmine/tiktok-profile-videos`](https://apify.com/deepmine/tiktok-profile-videos) | $0.297 to **$0.099** | $0.291 to **$0.089** | **3x** | `usernames`, `maxPostsPerProfile`, `since` and `until` are read as they are |
+| TikTok comments | `apidojo/tiktok-comments-scraper` | [`deepmine/tiktok-comments-scraper`](https://apify.com/deepmine/tiktok-comments-scraper) | $0.297 to **$0.15** | $0.279 to **$0.10** | **1.9x** | `postURLs`, `maxCommentsPerPost` and `maxItems` are read as they are |
+| TikTok reposts | `maximedupre/tiktok-reposts` | [`deepmine/tiktok-reposts-scraper`](https://apify.com/deepmine/tiktok-reposts-scraper) | $3.15 to **$0.29** | $3.15 to **$0.22** | **10x** | `profiles` keeps its name. Rename the limit to `maxRepostsPerProfile` |
+| TikTok Shop products by keyword | `pratikdani/tiktok-shop-search-scraper` | [`deepmine/tiktok-shop-search-pro`](https://apify.com/deepmine/tiktok-shop-search-pro) | $12.00 to **$0.39** | $9.00 to **$0.27** | **30x** | `keyword` becomes `queries` (a list), `country_code` becomes `region` (US, SG, PH, TH, VN and MY only), `limit` becomes `maxResultsPerQuery` |
+
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. From January 7, 2027, the Apify Store record of `harshmaur/tiktok-scraper` shows $0.50 on Free, $0.485 on Starter, $0.47 on Scale and $0.45 on Business per 1,000 videos. From January 7, 2027, the Apify Store record of `harshmaur/tiktok-scraper` shows $0.25 on Free, $0.24 on Starter, $0.24 on Scale and $0.23 on Business per 1,000 accounts. Compare a small run with the columns your code reads before you move a schedule.
 
 ## Copy-paste quickstart
 
@@ -74,7 +101,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -100,7 +127,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/vWLDh80tLmggRWba3/run-sync-get-d
   -d '{"hashtags":["booktok"],"resultsPerInput":10}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vWLDh80tLmggRWba3/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"hashtags\":[\"booktok\"],\"resultsPerInput\":10}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "c5a233ef-93bc-5b68-9fe2-900ba60b3cad",
+      "name": "TikTok Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/vWLDh80tLmggRWba3/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"hashtags":["booktok"],"resultsPerInput":10}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-tiktok-scraper": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/tiktok-scraper"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 videos for one hashtag.
 - [`keyword-search-this-month.json`](examples/presets/keyword-search-this-month.json): 25 videos from the last 30 days for one search.

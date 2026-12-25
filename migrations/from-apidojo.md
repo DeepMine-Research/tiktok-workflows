@@ -72,7 +72,7 @@ Move row customizations to your code or to an n8n mapping step. For example, Api
 
 ## Compare published prices
 
-USD per 1,000 base results on December 21, 2026. None of these listings showed a start fee. Follow the Store links for current rates.
+USD per 1,000 base results on December 24, 2026. None of these listings showed a start fee. Follow the Store links for current rates.
 
 | Actor | Billable result | Free | Bronze | Silver | Gold |
 | --- | --- | ---: | ---: | ---: | ---: |

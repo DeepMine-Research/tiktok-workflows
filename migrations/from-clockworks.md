@@ -96,7 +96,7 @@ To [DeepMine Comments Scraper](https://apify.com/deepmine/tiktok-comments-scrape
 
 ## Compare published prices
 
-USD per 1,000 base results on December 21, 2026. Follow the Store links for current pricing and add-ons.
+USD per 1,000 base results on December 24, 2026. Follow the Store links for current pricing and add-ons.
 
 | Actor | Billable result | Free | Bronze | Silver | Gold | Start |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
